@@ -7,7 +7,9 @@ router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    const oldUser = await User.findOne({ email });
+    const cleanEmail = email.trim().toLowerCase();
+
+    const oldUser = await User.findOne({ email: cleanEmail });
 
     if (oldUser) {
       return res.status(400).json({ msg: "User Already Exists" });
@@ -17,13 +19,14 @@ router.post("/register", async (req, res) => {
 
     const user = new User({
       name,
-      email,
+      email: cleanEmail,
       password: hash
     });
 
     await user.save();
 
     res.json({ msg: "Registered Successfully" });
+
   } catch (err) {
     res.status(500).json({ msg: "Server Error" });
   }
@@ -33,7 +36,9 @@ router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const cleanEmail = email.trim().toLowerCase();
+
+    const user = await User.findOne({ email: cleanEmail });
 
     if (!user) {
       return res.status(400).json({ msg: "User Not Found" });
@@ -46,10 +51,7 @@ router.post("/login", async (req, res) => {
     }
 
     const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role
-      },
+      { id: user._id },
       process.env.JWT_SECRET
     );
 
@@ -57,6 +59,7 @@ router.post("/login", async (req, res) => {
       token,
       name: user.name
     });
+
   } catch (err) {
     res.status(500).json({ msg: "Server Error" });
   }

@@ -11,16 +11,20 @@ function Register() {
 
   const register = async () => {
     try {
-      await axios.post("http://localhost:5000/register", {
-        name,
-        email,
-        password
-      });
+      await axios.post(
+        "https://studentmanagement-backend.onrender.com/register",
+        {
+          name,
+          email: email.trim().toLowerCase(),
+          password
+        }
+      );
 
       alert("Registered Successfully");
       navigate("/login");
+
     } catch (err) {
-      alert("User Already Exists");
+      alert(err.response?.data?.msg || "Error");
     }
   };
 

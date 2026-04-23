@@ -15,7 +15,7 @@ function Dashboard() {
 
   const loadData = () => {
     axios
-      .get("http://localhost:5000/students", {
+      .get("https://studentmanagement-backend.onrender.com/students", {
         headers: { token }
       })
       .then((res) => setStudents(res.data))
@@ -29,13 +29,13 @@ function Dashboard() {
   const addStudent = async () => {
     try {
       await axios.post(
-        "http://localhost:5000/student",
+        "https://studentmanagement-backend.onrender.com/student",
         {
           name,
           rollNo,
           course,
           department,
-          email,
+          email: email.trim().toLowerCase(),
           phone
         },
         {
@@ -51,8 +51,10 @@ function Dashboard() {
       setPhone("");
 
       loadData();
+
     } catch (err) {
       console.log(err);
+      alert("Unable to add student");
     }
   };
 
@@ -61,41 +63,23 @@ function Dashboard() {
       <h1>Student Dashboard</h1>
 
       <div className="form">
-        <input
-          placeholder="Student Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <input placeholder="Student Name" value={name}
+          onChange={(e) => setName(e.target.value)} />
 
-        <input
-          placeholder="Roll No"
-          value={rollNo}
-          onChange={(e) => setRollNo(e.target.value)}
-        />
+        <input placeholder="Roll No" value={rollNo}
+          onChange={(e) => setRollNo(e.target.value)} />
 
-        <input
-          placeholder="Course"
-          value={course}
-          onChange={(e) => setCourse(e.target.value)}
-        />
+        <input placeholder="Course" value={course}
+          onChange={(e) => setCourse(e.target.value)} />
 
-        <input
-          placeholder="Department"
-          value={department}
-          onChange={(e) => setDepartment(e.target.value)}
-        />
+        <input placeholder="Department" value={department}
+          onChange={(e) => setDepartment(e.target.value)} />
 
-        <input
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <input placeholder="Email" value={email}
+          onChange={(e) => setEmail(e.target.value)} />
 
-        <input
-          placeholder="Phone"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-        />
+        <input placeholder="Phone" value={phone}
+          onChange={(e) => setPhone(e.target.value)} />
 
         <button onClick={addStudent}>Add Student</button>
       </div>
