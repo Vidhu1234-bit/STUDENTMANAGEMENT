@@ -10,7 +10,7 @@ function Login() {
   const login = async () => {
     try {
       const res = await axios.post(
-        "https://studentmanagement-backend.onrender.com/login",
+        "https://studentmanagement-backend-146i.onrender.com/login",
         {
           email: email.trim().toLowerCase(),
           password

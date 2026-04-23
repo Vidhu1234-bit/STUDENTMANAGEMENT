@@ -15,7 +15,7 @@ function Dashboard() {
 
   const loadData = () => {
     axios
-      .get("https://studentmanagement-backend.onrender.com/students", {
+      .get("https://studentmanagement-backend-146i.onrender.com/students", {
         headers: { token }
       })
       .then((res) => setStudents(res.data))
@@ -29,7 +29,7 @@ function Dashboard() {
   const addStudent = async () => {
     try {
       await axios.post(
-        "https://studentmanagement-backend.onrender.com/student",
+        "https://studentmanagement-backend-146i.onrender.com/student",
         {
           name,
           rollNo,

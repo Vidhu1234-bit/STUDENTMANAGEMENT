@@ -12,7 +12,7 @@ function Register() {
   const register = async () => {
     try {
       await axios.post(
-        "https://studentmanagement-backend.onrender.com/register",
+        "https://studentmanagement-backend-146i.onrender.com/register",
         {
           name,
           email: email.trim().toLowerCase(),
